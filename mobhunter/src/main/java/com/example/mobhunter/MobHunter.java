@@ -8,7 +8,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -23,7 +22,7 @@ public class MobHunter implements ClientModInitializer {
     private static final double SEARCH_RANGE = 64.0;
     private static final double PICKUP_RANGE = 12.0;
     private static final double ATTACK_RANGE = 3.0;
-    private static final float MIN_HEALTH = 8.0f; // stop at 4 hearts
+    private static final float MIN_HEALTH = 8.0f; // pause at 4 hearts
 
     private boolean enabled;
     private boolean moving;
@@ -34,7 +33,9 @@ public class MobHunter implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         KeyMapping toggle = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping("key.mobhunter.toggle", InputConstants.K, KeyMapping.Category.MISC));
+            new KeyMapping("key.mobhunter.toggle",
+                InputConstants.getKey("key.keyboard.k").getValue(),
+                KeyMapping.Category.MISC));
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (toggle.consumeClick()) {
@@ -88,6 +89,7 @@ public class MobHunter implements ClientModInitializer {
                 target = living;
             }
         }
+
         Entity goal = target;
         // Between fights, walk over nearby drops
         if (target == null || best > ATTACK_RANGE) {
@@ -117,7 +119,6 @@ public class MobHunter implements ClientModInitializer {
             stop(mc);
             if (player.getAttackStrengthScale(0.0f) >= 1.0f) {
                 mc.gameMode.attack(player, target);
-                player.swing(InteractionHand.MAIN_HAND);
             }
         }
     }
