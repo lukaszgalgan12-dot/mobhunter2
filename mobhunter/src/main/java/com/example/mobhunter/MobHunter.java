@@ -59,16 +59,6 @@ public class MobHunter implements ClientModInitializer {
             stop(mc);
             return;
         }
-        // Singleplayer only: this would be cheating on a public server.
-        if (!mc.hasSingleplayerServer()) {
-            enabled = false;
-            stop(mc);
-            say(player, "Mob Hunter only works in singleplayer");
-            return;
-        }
-        count(player);
-        boolean show = ++ticks % 20 == 0;
-        // Pause rather than quit, and resume once healed or respawned
         if (!player.isAlive() || player.getHealth() <= MIN_HEALTH) {
             stop(mc);
             if (show) say(player, "Paused (low health). " + summary());
