@@ -9,6 +9,16 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.8.0' }
-      - run: gradle build
+      - name: Find the project and build it
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
+          file=$(find . -name build.gradle | head -n 1)
+          if [ -z "$file" ]; then
+            echo "build.gradle was not uploaded. Files found:"
+            find . -type f -not -path './.git/*'
+            exit 1
+          fi
+          cd "$(dirname "$file")"
+          gradle build
       - uses: actions/upload-artifact@v4
-        with: { name: mobhunter-jar, path: build/libs/*.jar }
+        with: { name: mobhunter-jar, path: '**/build/libs/*.jar' }
