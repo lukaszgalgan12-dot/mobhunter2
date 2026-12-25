@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "mobhunter",
+  "version": "1.0.0",
+  "name": "Mob Hunter",
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.mobhunter.MobHunter"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "fabric-api": "*" }
+}
